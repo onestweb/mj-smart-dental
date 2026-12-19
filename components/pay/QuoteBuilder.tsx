@@ -56,7 +56,11 @@ export default function QuoteBuilder() {
                 return (
                   <button key={t.id} type="button" aria-pressed={on} onClick={() => toggle(t.id)} className={`flex min-h-12 items-center gap-3 rounded-control px-4 text-[16px] font-bold transition-colors ${on ? "bg-brand text-white" : "bg-white hover:bg-brand-light"}`}>
                     <span aria-hidden="true" className={`grid size-5 place-items-center rounded-[3px] text-[13px] ${on ? "bg-accent text-header-background" : "bg-surface"}`}>
-                      {on ? "✓" : ""}
+                      {on && (
+                        <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2 6.5 5 9.2 10 3" />
+                        </svg>
+                      )}
                     </span>
                     {t.name}
                   </button>
