@@ -20,7 +20,7 @@ type Props = { id: string; title: string; items: { q: string; a: string }[] };
 export default function QuickAnswers({ id, title, items }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className="py-[clamp(4rem,9vw,7rem)]">
+    <Reveal id={id} labelledBy={`${id}-h`} className="py-section">
       <div className="wrap">
         <h2 id={`${id}-h`} className="wide text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold uppercase leading-[1]">
           {title}

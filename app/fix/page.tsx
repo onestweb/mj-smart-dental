@@ -19,6 +19,7 @@ export default function FixPage() {
   return (
     <>
       <SignHero
+        lift
         word={["What", "we fix"]}
         label="What we fix"
         text="Tell us what's wrong in one word and we'll tell you what happens next, how long it takes and roughly what it costs, before anything is done."

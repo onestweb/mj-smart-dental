@@ -48,7 +48,7 @@ export default function Dentist() {
   });
 
   return (
-    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden py-section">
       <div className="wrap">
         <h2 id="dentist-h" className="f-head wide relative text-[clamp(3rem,10.5vw,10rem)] font-black uppercase leading-[0.86]">
           <span /* taste-skill-ignore: outline sign lettering, no gradient */ className="block text-transparent [-webkit-text-stroke:2px_var(--header-background)]">{SITE.dentist.name}</span>

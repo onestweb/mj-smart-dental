@@ -29,7 +29,7 @@ export default function HoursBoard() {
   });
 
   return (
-    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-header-background py-[clamp(4rem,9vw,7rem)] text-white">
+    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-header-background py-section text-white">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div>
           <h2 id="find-h" className="wide text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold uppercase">

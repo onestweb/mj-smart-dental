@@ -30,7 +30,7 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Booking takes one message";
+const TITLE = "Just one message";
 const TEXT = "Send us a WhatsApp, tell us what's wrong, and we'll give you a time. Here's how a first booking usually goes.";
 const CHAT = [
   { from: "you", text: "Hi, I have a sore tooth on the left. Can I come in on Saturday?" },
@@ -55,7 +55,7 @@ export default function FirstVisit() {
   });
 
   return (
-    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="bg-surface py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="bg-surface py-section">
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="visit-h" data-up className="f-head wide text-[clamp(2.6rem,6vw,5.4rem)] font-black uppercase leading-[0.88]">

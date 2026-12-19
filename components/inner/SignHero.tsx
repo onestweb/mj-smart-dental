@@ -18,9 +18,9 @@ import { useRef, type ReactNode } from "react";
 import Photo from "@/components/ui/media/Photo";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 
-type Props = { word: string[]; label: string; text: string; photo: { src: string; alt: string; pos?: string }; children?: ReactNode };
+type Props = { word: string[]; lift?: boolean; label: string; text: string; photo: { src: string; alt: string; pos?: string }; children?: ReactNode };
 
-export default function SignHero({ word, label, text, photo, children }: Props) {
+export default function SignHero({ word, lift = false, label, text, photo, children }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   useGsap(ref, (root) => {
     gsap.set(root.querySelectorAll("[data-line]"), { autoAlpha: 0 });
@@ -54,7 +54,7 @@ export default function SignHero({ word, label, text, photo, children }: Props) 
             </p>
             {children && <div data-up>{children}</div>}
           </div>
-          <div data-pic className="lg:-mt-48">
+          <div data-pic className={lift ? "lg:-mt-48" : ""}>
             <Photo src={photo.src} alt={photo.alt} position={photo.pos} priority reveal={false} className="aspect-[16/9]" sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
         </div>

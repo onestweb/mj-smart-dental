@@ -60,7 +60,7 @@ export default function Services() {
 
   return (
     <section ref={ref} id="services" aria-labelledby="services-h" className="bg-header-background text-white">
-      <div data-stage className="flex flex-col justify-center gap-10 py-[clamp(4rem,9vw,6rem)] lg:h-svh lg:py-0">
+      <div data-stage className="flex flex-col justify-center gap-10 py-section lg:h-svh lg:py-0">
         <div className="wrap flex flex-wrap items-end justify-between gap-4">
           <h2 id="services-h" className="f-head wide text-[clamp(3rem,8vw,7rem)] font-black uppercase leading-[0.86]">
             {TITLE}

@@ -97,7 +97,7 @@ export default function FixIndex() {
   });
 
   return (
-    <section ref={ref} id="index" aria-labelledby="index-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id="index" aria-labelledby="index-h" className="py-section">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="index-h" className="wide text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold uppercase">
@@ -113,7 +113,7 @@ export default function FixIndex() {
         </div>
 
         <div data-list className="relative mt-10">
-          <div ref={pic} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[220px] w-[320px] overflow-hidden rounded-media opacity-0 lg:block">
+          <div ref={pic} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[220px] w-[320px] overflow-hidden invisible rounded-media opacity-0 lg:block">
             {PHOTOS.map((p, n) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={p} src={p.replace(".jpg", "-sm.jpg")} alt="" className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${n === hover % PHOTOS.length ? "opacity-100" : "opacity-0"}`} />
@@ -124,9 +124,9 @@ export default function FixIndex() {
               const on = open === t.id;
               return (
                 <li key={t.id} id={t.id} data-row className="scroll-mt-28">
-                  <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : t.id)} onPointerEnter={() => setHover(n)} className={`group grid w-full grid-cols-[1fr_auto] items-center gap-4 rounded-media px-3 py-3 text-left transition-colors sm:px-5 ${on ? "bg-brand text-white" : "hover:bg-surface"}`}>
+                  <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : t.id)} onPointerEnter={() => setHover(n)} className={`group grid w-full grid-cols-[1fr_auto] items-center gap-4 rounded-media px-3 py-4 text-left transition-colors sm:px-5 ${on ? "bg-brand text-white" : "hover:bg-surface"}`}>
                     <span className="flex flex-wrap items-baseline gap-x-5">
-                      <span className="wide text-[clamp(2.4rem,8vw,6.4rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] transition-transform duration-500 ease-site group-hover:translate-x-3">
+                      <span className="wide text-[clamp(2.4rem,8vw,6.4rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.02em] transition-transform duration-500 ease-site group-hover:translate-x-3">
                         {WORD[t.id] ?? t.name}
                       </span>
                       <span className={`text-[16px] font-bold ${on ? "text-white/80" : "text-brand"}`}>{t.name}</span>

@@ -28,7 +28,7 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const BAND_A = "Ngaka ya meno · Dentist · Tandarts · ";
 const BAND_B = "Golden Heights · 64 Bok Street · Welkom · ";
-const TITLE = "Your dentist in the middle of town";
+const TITLE = "Right in town";
 const PARAS = [
   "MJ Smart Dental is a general practice in Golden Heights on Bok Street, right in Welkom's centre. Look for the SMART DENTAL sign.",
   "We see patients from Monday to Saturday for check-ups, fillings, extractions and more. Call or WhatsApp to book, and pay cash or with your medical aid.",
@@ -50,7 +50,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-section">
       <div aria-hidden="true" className="f-head wide select-none whitespace-nowrap font-black uppercase leading-[0.9]">
         <p data-band-a className="text-[clamp(3.5rem,11vw,10rem)] text-header-background">
           {BAND_A.repeat(4)}

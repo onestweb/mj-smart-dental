@@ -19,6 +19,7 @@ export default function ChatPage() {
   return (
     <>
       <SignHero
+        lift
         word={["Chat", "to us"]}
         label="Chat to MJ Smart Dental"
         text="One number for calls and WhatsApp. Book below in four taps, or just say hello."

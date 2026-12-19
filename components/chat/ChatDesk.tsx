@@ -76,12 +76,12 @@ export default function ChatDesk() {
   const msg = `Hi MJ Smart Dental, I'd like to book.\nFor: ${answers.reason}\nDay: ${answers.day}\nName: ${answers.name}\nNumber: ${answers.phone}`;
 
   return (
-    <section id="contact" aria-labelledby="chat-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section id="contact" aria-labelledby="chat-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <h2 id="chat-h" className="wide text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.95]">
-            Four questions, then you&rsquo;re booked
+            Booked in four taps
           </h2>
           <p className="mt-5 max-w-md text-[18px]">Answer here and WhatsApp opens with everything typed out. Reception confirms your time in the same chat.</p>
           <a href={`tel:${SITE.phone.tel}`} className="wide mt-10 block py-2 text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-brand">

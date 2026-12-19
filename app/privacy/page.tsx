@@ -21,7 +21,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SignHero word={["Your", "details"]} label="Your details, kept simple" text={`How ${SITE.name} handles what you share through this website, explained as plainly as everything else.`} photo={{ src: "/photos/smile-chair.jpg", alt: "A patient smiling in the dental chair", pos: "40% 40%" }} />
-      <Reveal id="policy" labelledBy="policy-h" className="py-[clamp(4rem,9vw,7rem)]">
+      <Reveal id="policy" labelledBy="policy-h" className="py-section">
         <div className="wrap">
           <h2 id="policy-h" className="sr-only">
             Privacy policy

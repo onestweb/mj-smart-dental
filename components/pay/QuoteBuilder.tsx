@@ -39,7 +39,7 @@ export default function QuoteBuilder() {
   ].join("\n");
 
   return (
-    <Reveal id="quote" labelledBy="quote-h" className="bg-surface py-[clamp(4rem,9vw,7rem)]">
+    <Reveal id="quote" labelledBy="quote-h" className="bg-surface py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <h2 id="quote-h" className="wide text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold uppercase leading-[1]">

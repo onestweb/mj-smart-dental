@@ -37,10 +37,10 @@ const WAYS = [
    ================================================================== */
 export default function PayWays() {
   return (
-    <Reveal id="ways" labelledBy="ways-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <Reveal id="ways" labelledBy="ways-h" className="py-section">
       <div className="wrap">
         <h2 id="ways-h" className="wide max-w-3xl text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold uppercase leading-[1]">
-          Two ways to pay. No surprises in either.
+          Two ways to pay
         </h2>
       </div>
       <div className="mt-12 flex flex-col gap-2 px-2 sm:px-3 lg:flex-row">
