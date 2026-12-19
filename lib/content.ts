@@ -1,7 +1,7 @@
 /* ==================================================================
    CONTENT (treatments, questions and visit steps)
    ------------------------------------------------------------------
-   Shared by the home page, the treatments page, the contact page and
+   Shared by the home page, the treatments page, the Chat to us page and
    the assistant, so a treatment or an answer only changes here.
 
    TO CONFIRM: the practice has not published its treatment list.
@@ -52,7 +52,7 @@ export const VISIT_STEPS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the contact page, or message us on WhatsApp." },
+  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the Chat to us page, or message us on WhatsApp." },
   { q: "Where is the practice?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
   { q: "What are your hours?", a: HOURS_LINE + " Closed on public holidays." },
   { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the treatments page for each one." },
@@ -75,4 +75,12 @@ export const CONTACT_FAQ = [
   { q: "What are the hours?", a: HOURS_LINE },
   { q: "How can I reschedule?", a: "Call the practice or send a WhatsApp message, and we'll move you to another time." },
   { q: "What if I can't make it?", a: "Please let us know as early as you can, so we can give your time to someone else who needs it." },
+];
+
+export const PAY_FAQ = [
+  { q: "Do you take medical aid?", a: "Yes. The practice takes cash and medical aids. Tell us your scheme when you book so reception can check your cover." },
+  { q: "Can I get a price before I come?", a: "Yes. Send what you need on WhatsApp and reception will give you an idea of the cost. The exact price is confirmed once the dentist has looked." },
+  { q: "Will I know the cost before treatment?", a: "Always. The dentist explains what needs doing and what it costs, and nothing starts until you say yes." },
+  { q: "What should I bring?", a: "Your ID, and your medical aid card if you have one." },
+  { q: "What if my medical aid doesn't cover it all?", a: "Reception tells you the difference before treatment, so you can decide." }, // CONFIRM
 ];

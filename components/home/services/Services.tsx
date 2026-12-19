@@ -30,13 +30,13 @@ import { TREATMENTS } from "@/lib/content";
    ================================================================== */
 const TITLE = "What we do";
 const ROW = [
-  { id: "check-up", src: "/photos/face-shield-exam.jpg", pos: "50% 35%" },
-  { id: "cleaning", src: "/photos/hygienist-explaining.jpg", pos: "40% 40%" },
-  { id: "fillings", src: "/photos/dentist-loupes.jpg", pos: "45% 40%" },
-  { id: "extractions", src: "/photos/patient-chair-view.jpg", pos: "50% 50%" },
-  { id: "root-canal", src: "/photos/microscope-treatment.jpg", pos: "50% 30%" },
-  { id: "dentures", src: "/photos/two-dentists-scan.jpg", pos: "50% 40%" },
-  { id: "children", src: "/photos/smile-photo.jpg", pos: "50% 40%" },
+  { id: "check-up", src: "/photos/mask-on.jpg", pos: "50% 35%" },
+  { id: "cleaning", src: "/photos/smile-chair.jpg", pos: "40% 40%" },
+  { id: "fillings", src: "/photos/expander.jpg", pos: "45% 40%" },
+  { id: "extractions", src: "/photos/green-chair.jpg", pos: "50% 50%" },
+  { id: "root-canal", src: "/photos/expander-up.jpg", pos: "50% 30%" },
+  { id: "dentures", src: "/photos/coat-chair.jpg", pos: "50% 40%" },
+  { id: "children", src: "/photos/coat-arms.jpg", pos: "50% 40%" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 640px)";
 
@@ -65,14 +65,14 @@ export default function Services() {
           <h2 id="services-h" className="f-head wide text-[clamp(3rem,8vw,7rem)] font-black uppercase leading-[0.86]">
             {TITLE}
           </h2>
-          <Link href="/treatments" className="f-head wide py-3 text-[15px] font-extrabold uppercase text-accent underline decoration-[3px] underline-offset-[6px]">
+          <Link href="/fix" className="f-head wide py-3 text-[15px] font-extrabold uppercase text-accent underline decoration-[3px] underline-offset-[6px]">
             All treatments
           </Link>
         </div>
         <ul data-track className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] pb-2 lg:w-max lg:snap-none lg:overflow-visible">
           {items.map(({ id, t, src, pos }) => (
             <li key={id} className="w-[78vw] shrink-0 snap-start sm:w-[44vw] lg:w-[min(26vw,24rem)]">
-              <Link href={`/treatments#${id}`} className="group block">
+              <Link href={`/fix#${id}`} className="group block">
                 <span className="relative block aspect-[3/4] overflow-hidden rounded-media">
                   <Image src={src} alt="" fill sizes="(min-width:1024px) 26vw, 78vw" className="scale-[1.18] object-cover transition-transform duration-700 ease-site group-hover:scale-[1.26]" style={{ objectPosition: pos }} />
                   <span className="absolute inset-0 bg-[rgba(15,31,61,.25)] transition-colors duration-500 group-hover:bg-[rgba(23,118,106,.35)]" />

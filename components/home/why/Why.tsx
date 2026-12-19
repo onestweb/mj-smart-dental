@@ -28,9 +28,9 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Why Welkom comes to Smart Dental";
 const FACTS = [
-  { big: "Mon to Sat", small: "Weekdays 09:00 to 17:00, Saturdays 09:00 to 13:00.", bg: "var(--header-background)", fg: "#fff", pic: "/photos/dentist-patient-light-sm.jpg" },
+  { big: "Mon to Sat", small: "Weekdays 09:00 to 17:00, Saturdays 09:00 to 13:00.", bg: "var(--header-background)", fg: "#fff", pic: "/photos/coat-sit-sm.jpg" },
   { big: "Call or WhatsApp", small: "One number for both: 076 427 8367.", bg: "var(--brand)", fg: "#fff" },
-  { big: "Cash + medical aid", small: "Ask us to check your medical aid before you come.", bg: "var(--accent)", fg: "var(--header-background)", pic: "/photos/hygienist-explaining-sm.jpg" },
+  { big: "Cash + medical aid", small: "Ask us to check your medical aid before you come.", bg: "var(--accent)", fg: "var(--header-background)", pic: "/photos/smile-chair-sm.jpg" },
   { big: "Middle of town", small: "Golden Heights, 64 Bok Street. Look for the sign.", bg: "var(--surface)", fg: "var(--header-background)" },
 ];
 

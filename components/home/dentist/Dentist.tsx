@@ -34,7 +34,7 @@ const BIO = [
   "Every visit starts with a look at what's wrong and a plan you understand, in English or Sesotho.", // CONFIRM languages
 ];
 const FOCUS = "General dentistry, extractions, fillings and family check-ups."; // CONFIRM
-const ROOM = { src: "/photos/surgery-room-team.jpg", alt: "A dental treatment room with its chair and light", pos: "45% 50%" };
+const ROOM = { src: "/photos/green-chair.jpg", alt: "A patient waiting in the dental chair", pos: "40% 50%" };
 
 /* ==================================================================
    2. SECTION
