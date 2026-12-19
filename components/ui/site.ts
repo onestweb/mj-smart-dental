@@ -1,0 +1,79 @@
+/* ==================================================================
+   SITE (shared content for the whole site)
+   ------------------------------------------------------------------
+   The one place for the practice's name, contact details, hours and
+   links. The navbar, footer, assistant, WhatsApp hand-off, contact
+   page and metadata all read from here.
+
+   TO CONFIRM before launch (search the code for CONFIRM):
+     - WhatsApp number (the landline is used as a stand-in for the demo)
+     - opening hours (typical practice hours are used for the demo)
+     - email address, dentist's full name and qualifications
+     - which treatments the practice offers (lib/content.ts)
+
+   Sections in this file:
+     1. BUSINESS
+     2. LINKS
+   ================================================================== */
+
+/* ==================================================================
+   1. BUSINESS
+   ================================================================== */
+
+export const SITE = {
+  name: "MJ Smart Dental",
+  short: "Smart Dental",
+  tagline: "Ngaka ya meno in Golden Heights. Call or WhatsApp.",
+  description: "MJ Smart Dental, Golden Heights, 64 Bok Street, Welkom. Check-ups, fillings, extractions and more, Monday to Saturday. Call or WhatsApp 076 427 8367. Cash and medical aids.",
+  url: "https://mjsmart.onestweb.co.za", // CONFIRM the final domain
+  verified: false, // demo: keeps search engines out until the practice approves
+  street: "Golden Heights, 64 Bok Street",
+  streetLine2: "Welkom Central",
+  town: "Welkom",
+  province: "Free State",
+  postal: "9459", // CONFIRM
+  addressLine: "Golden Heights, 64 Bok Street, Welkom Central",
+  maps: "https://www.google.com/maps/search/?api=1&query=Golden+Heights,+64+Bok+Street,+Welkom",
+  mapEmbed: "https://www.google.com/maps?q=Golden+Heights,+64+Bok+Street,+Welkom&output=embed",
+  landmark: "In the Golden Heights building on Bok Street, look for the SMART DENTAL sign", // CONFIRM
+  phone: { display: "076 427 8367", tel: "+27764278367" }, // from the practice's sign: call or WhatsApp
+  email: "hello@mjsmartdental.co.za", // CONFIRM: demo address
+  whatsapp: {
+    number: "27764278367", // from the practice's sign: call or WhatsApp
+    message: "Hi MJ Smart Dental, I have a question.",
+  },
+  /** From the practice's sign: Mon-Fri 09:00-17:00, Sat 09:00-13:00. */
+  hours: [
+    {days: "Mon-Fri", open: "09:00", close: "17:00"},
+    {days: "Sat", open: "09:00", close: "13:00"},
+    {days: "Sun", closed: true},
+  ] as { days: string; open?: string; close?: string; closed?: boolean }[],
+  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  dentist: {
+    name: "Dr MJ Smart", // CONFIRM full name
+    title: "Dentist, BDS", // CONFIRM qualification
+  },
+  credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
+};
+
+/* ==================================================================
+   2. LINKS
+   ================================================================== */
+
+export const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About the practice", href: "/#practice" },
+  { label: "Treatments", href: "/treatments" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export const FOOTER_LINKS: { label: string; href: string }[] = [
+  ...NAV_LINKS,
+  { label: "Your first visit", href: "/#first-visit" },
+  { label: "Meet the dentist", href: "/#dentist" },
+  { label: "Questions", href: "/#faq" },
+  { label: "Privacy", href: "/privacy" },
+];
+
+export const whatsappHref = (text: string = SITE.whatsapp.message) =>
+  `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(text)}`;
