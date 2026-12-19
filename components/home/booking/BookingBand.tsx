@@ -14,6 +14,7 @@
    Client reference: kopp footers "Stretching letters footer".
    ================================================================== */
 
+import Eyes from "@/components/fx/Eyes";
 import { useRef } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { SITE, whatsappHref } from "@/components/ui/site";
@@ -53,9 +54,7 @@ export default function BookingBand({ title = "Book your time today", text = "Mo
       <div className="grid sm:grid-cols-2">
         <a href={whatsappHref("Hi Smart Dental, I'd like to book an appointment.")} target="_blank" rel="noopener noreferrer" className="group f-head wide flex min-h-20 items-center justify-between bg-accent px-[var(--gutter)] text-[clamp(1.1rem,1.8vw,1.5rem)] font-black uppercase text-header-background">
           WhatsApp us
-          <span aria-hidden="true" className="text-[1.6em] leading-none transition-transform duration-500 ease-site group-hover:rotate-90">
-            +
-          </span>
+          <Eyes className="text-[1.4em] transition-transform duration-500 ease-site group-hover:scale-110" white="#ffffff" pupil="var(--header-background)" />
         </a>
         <a href={`tel:${SITE.phone.tel}`} className="group f-head wide flex min-h-20 items-center justify-between bg-brand px-[var(--gutter)] text-[clamp(1.1rem,1.8vw,1.5rem)] font-black uppercase text-white">
           Call {SITE.phone.display}

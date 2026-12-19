@@ -97,3 +97,5 @@ h1, h2, h3 { font-stretch: 112%; }
 /* One vertical rhythm for every content section on this site: change it here, never per section. */
 :root { --section-y: clamp(4rem,9vw,7rem); }
 @utility py-section { padding-block: var(--section-y); }
+
+@keyframes tabbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

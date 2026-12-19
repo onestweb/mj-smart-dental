@@ -24,6 +24,7 @@
 
 import { useRef, useState } from "react";
 import { Logo } from "@/components/ui/brand/Logo";
+import WordCycle from "@/components/fx/WordCycle";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { SITE, whatsappHref } from "@/components/ui/site";
 
@@ -71,7 +72,7 @@ export default function Hero() {
 
         <div className="absolute inset-x-0 top-[44%] -translate-y-1/2 px-[var(--gutter)] text-center">
           <p data-up className="f-head wide text-[clamp(0.95rem,1.4vw,1.15rem)] font-extrabold uppercase tracking-[0.12em] text-accent">
-            Ngaka ya meno · Dentist · Tandarts
+            <WordCycle words={["Ngaka ya meno", "Dentist", "Tandarts"]} />
           </p>
           <h1 id="hero-heading" className="f-head wide mx-auto mt-4 text-[clamp(2.3rem,10vw,10.5rem)] font-black uppercase leading-[0.86] tracking-[-0.02em]">
             {LINES.map((l) => (
