@@ -65,7 +65,7 @@ export default function Why() {
   const t = TABS[on];
 
   return (
-    <section ref={ref} id="why" aria-labelledby="why-h" className="pb-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id="why" aria-labelledby="why-h" className="pt-[clamp(4rem,8vw,6rem)] pb-[clamp(4rem,9vw,7rem)]">
       <div className="wrap">
         <h2 id="why-h" data-up className="f-head wide pb-8 text-[clamp(1.3rem,2vw,1.7rem)] font-black uppercase text-brand">{TITLE}</h2>
         <div data-up role="tablist" aria-label="About the practice" className="flex flex-wrap gap-2" onKeyDown={(e) => { if (e.key === "ArrowRight") pick((on + 1) % TABS.length); if (e.key === "ArrowLeft") pick((on - 1 + TABS.length) % TABS.length); }}>
