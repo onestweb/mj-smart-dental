@@ -6,6 +6,7 @@ import BookingBand from "@/components/home/booking/BookingBand";
 import Dentist from "@/components/home/dentist/Dentist";
 import SignHero from "@/components/inner/SignHero";
 import PayWays from "@/components/pay/PayWays";
+import Team from "@/components/samples/Team";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -23,6 +24,7 @@ export default function AboutPage() {
       />
       <Approach />
       <Dentist />
+      <Team />
       <PayWays />
       <BookingBand />
     </>

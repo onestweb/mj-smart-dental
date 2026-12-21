@@ -7,6 +7,7 @@ import QuickAnswers from "@/components/fix/QuickAnswers";
 import BookingBand from "@/components/home/booking/BookingBand";
 import SignHero from "@/components/inner/SignHero";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -24,6 +25,7 @@ export default function TreatmentsPage() {
         photo={{ src: "/photos/expander.jpg", alt: "A patient smiling wide with a mouth guard in the dental chair", pos: "50% 30%" }}
       />
       <FixIndex />
+      <BeforeAfter start={2} />
       <QuickAnswers id="treatment-answers" title="Before you sit down" items={TREATMENT_FAQ} />
       <BookingBand />
     </>
