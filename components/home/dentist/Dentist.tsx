@@ -30,10 +30,10 @@ import { SITE } from "@/components/ui/site";
    1. CONTENT
    ================================================================== */
 const BIO = [
-  "The practice is run by the dentist behind the SMART DENTAL sign in Golden Heights, seeing patients from all over Welkom six days a week.", // CONFIRM
-  "Every visit starts with a look at what's wrong and a plan you understand, in English or Sesotho.", // CONFIRM languages
+  "You will find the practice behind the SMART DENTAL sign in Golden Heights, on Bok Street.",
+  "Tell the dentist what is bothering you. After the examination you go through the findings and the options together. Ask reception which languages are spoken.",
 ];
-const FOCUS = "General dentistry, extractions, fillings and family check-ups."; // CONFIRM
+const FOCUS = "General dentistry. The dentist's full name, qualifications and HPCSA registration will be added here from the practice's own records.";
 const ROOM = { src: "/photos/green-chair.jpg", alt: "A patient waiting in the dental chair", pos: "40% 50%" };
 
 /* ==================================================================
@@ -71,7 +71,7 @@ export default function Dentist() {
               {BIO[1]}
             </p>
             <p data-up className="mt-5 text-[17px] text-muted">
-              <span className="font-bold text-foreground">Areas of practice: </span>
+              <span className="font-bold text-foreground">Practice: </span>
               {FOCUS}
             </p>
           </div>

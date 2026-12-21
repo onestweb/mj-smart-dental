@@ -24,7 +24,7 @@ export const SITE = {
   name: "MJ Smart Dental",
   short: "Smart Dental",
   tagline: "Ngaka ya meno in Golden Heights. Call or WhatsApp.",
-  description: "MJ Smart Dental, Golden Heights, 64 Bok Street, Welkom. Check-ups, fillings, extractions and more, Monday to Saturday. Call or WhatsApp 076 427 8367. Cash and medical aids.",
+  description: "MJ Smart Dental, Golden Heights, 64 Bok Street, Welkom. Book an assessment or find out about a dental concern. Call or WhatsApp 076 427 8367.",
   url: "https://mjsmart.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
   street: "Golden Heights, 64 Bok Street",
@@ -48,10 +48,10 @@ export const SITE = {
     {days: "Sat", open: "09:00", close: "13:00"},
     {days: "Sun", closed: true},
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
   dentist: {
     name: "Dr MJ Smart", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
 };
@@ -61,17 +61,20 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "What we fix", href: "/fix" },
-  { label: "Pay & medical aid", href: "/pay" },
-  { label: "Chat to us", href: "/chat" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "It hurts", href: "/fix#index" },
-  { label: "Get a quote", href: "/pay#quote" },
-  { label: "Hours and directions", href: "/chat#find-us" },
+  { label: "What would you like help with?", href: "/treatments#index" },
+  { label: "Fees and medical aid", href: "/about#ways" },
+  { label: "Hours and directions", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

@@ -24,12 +24,12 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why Welkom comes to Smart Dental";
+const TITLE = "The short version";
 const TABS = [
-  { tab: "Hours", big: "Mon to Sat", small: "Weekdays 09:00 to 17:00, Saturdays 09:00 to 13:00.", bg: "var(--header-background)", fg: "#fff", pic: "/photos/coat-sit.jpg", alt: "The dentist in her white coat, ready for the next patient" },
-  { tab: "Booking", big: "Call or WhatsApp", small: "One number for both: 076 427 8367.", bg: "var(--brand)", fg: "#fff", pic: "/photos/mask-on.jpg", alt: "The dentist putting on her mask" },
-  { tab: "Paying", big: "Cash + medical aid", small: "Ask us to check your medical aid before you come.", bg: "var(--accent)", fg: "var(--header-background)", pic: "/photos/smile-chair.jpg", alt: "A patient smiling in the chair" },
-  { tab: "Finding us", big: "Middle of town", small: "Golden Heights, 64 Bok Street. Look for the sign.", bg: "var(--surface)", fg: "var(--header-background)", pic: "/photos/green-chair.jpg", alt: "The green dental chair in the surgery" },
+  { tab: "Hours", big: "Mon to Sat", small: "Weekdays 09:00 to 17:00, Saturdays 09:00 to 13:00.", bg: "var(--header-background)", fg: "#fff", pic: "/photos/coat-sit.jpg", alt: "A dentist in a white coat" },
+  { tab: "Booking", big: "Call or WhatsApp", small: "One number for both: 076 427 8367.", bg: "var(--brand)", fg: "#fff", pic: "/photos/mask-on.jpg", alt: "A dentist putting on a mask" },
+  { tab: "Paying", big: "Ask about fees", small: "Message reception about costs, payment and medical aid before you come.", bg: "var(--accent)", fg: "var(--header-background)", pic: "/photos/smile-chair.jpg", alt: "A patient smiling in the chair" },
+  { tab: "Finding us", big: "Middle of town", small: "Golden Heights, 64 Bok Street. Look for the sign.", bg: "var(--surface)", fg: "var(--header-background)", pic: "/photos/green-chair.jpg", alt: "A patient in a green dental chair" },
 ];
 
 /* ==================================================================

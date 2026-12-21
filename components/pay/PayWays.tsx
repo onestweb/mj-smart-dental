@@ -1,13 +1,13 @@
 "use client";
 
 /* ==================================================================
-   CASH OR MEDICAL AID (pay page)
+   FEES AND MEDICAL AID (About Us page)
    ------------------------------------------------------------------
    <PayWays />  id="ways"
 
-   The sign says "Cash and medical aids", so the page says it big: two
-   slabs side by side, CASH in teal and MEDICAL AID in navy, each with
-   the three things to know. On desktop they push against each other:
+   Two slabs side by side, FEES in teal and MEDICAL AID in navy, each
+   with what to ask before a visit. No scheme or payment method is
+   promised here until the practice confirms it. On desktop they push against each other:
    hovering one widens it. On phones they stack.
 
    TO CONFIRM: card payments, which medical aids, and whether the
@@ -21,14 +21,14 @@ import Reveal from "@/components/ui/reveal/Reveal";
    ================================================================== */
 const WAYS = [
   {
-    word: "CASH",
+    word: "FEES",
     tone: "bg-brand text-white",
-    lines: ["Ask for a quote on WhatsApp before you come in.", "You pay on the day, after the dentist has explained the cost.", "Card payments too, at reception."], // CONFIRM card
+    lines: ["Message reception to ask what a consultation costs.", "After the examination, ask what each option costs.", "Ask which payment methods are available."],
   },
   {
     word: "MEDICAL AID",
     tone: "bg-header-background text-white",
-    lines: ["Bring your medical aid card and ID to the visit.", "Tell us your scheme when you book, so we can check your cover.", "Anything your plan doesn't cover is explained before treatment."], // CONFIRM schemes and claiming
+    lines: ["Send reception the name of your scheme and plan.", "Ask what applies before your visit.", "Bring your card and ID with you."],
   },
 ];
 
@@ -40,7 +40,7 @@ export default function PayWays() {
     <Reveal id="ways" labelledBy="ways-h" className="py-section">
       <div className="wrap">
         <h2 id="ways-h" className="wide max-w-3xl text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold uppercase leading-[1]">
-          Two ways to pay
+          Ask before you come
         </h2>
       </div>
       <div className="mt-12 flex flex-col gap-2 px-2 sm:px-3 lg:flex-row">

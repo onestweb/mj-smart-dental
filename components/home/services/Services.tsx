@@ -27,7 +27,7 @@ import { TREATMENTS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "What we do";
+const TITLE = "Treatments";
 const ROW = [
   { id: "check-up", src: "/photos/mask-on.jpg", pos: "50% 35%", turn: -5 },
   { id: "cleaning", src: "/photos/smile-chair.jpg", pos: "40% 40%", turn: 4 },
@@ -70,7 +70,7 @@ export default function Services() {
             const t = TREATMENTS.find((x) => x.id === r.id)!;
             return (
               <li key={r.id} data-card className="absolute inset-0" style={{ transform: `rotate(${r.turn}deg)` }}>
-                <Link href={`/fix#${r.id}`} /* taste-skill-ignore: stacked cards float over each other */ className="group relative block size-full overflow-hidden rounded-card bg-brand shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]">
+                <Link href={`/treatments#${r.id}`} /* taste-skill-ignore: stacked cards float over each other */ className="group relative block size-full overflow-hidden rounded-card bg-brand shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]">
                   <Image src={r.src} alt="" fill sizes="22rem" className="object-cover transition-transform duration-700 ease-site group-hover:scale-105" style={{ objectPosition: r.pos }} />
                   <span className="absolute inset-x-0 bottom-0 bg-[rgba(15,31,61,.78)] p-5">
                     <span className="f-head wide block text-[22px] font-black uppercase leading-tight">{t.name}</span>
@@ -81,8 +81,8 @@ export default function Services() {
             );
           })}
         </ul>
-        <Link href="/fix" className="f-head wide relative z-10 mt-10 py-3 text-[15px] font-extrabold uppercase text-accent underline decoration-[3px] underline-offset-[6px]">
-          Everything we fix
+        <Link href="/treatments" className="f-head wide relative z-10 mt-10 py-3 text-[15px] font-extrabold uppercase text-accent underline decoration-[3px] underline-offset-[6px]">
+          See all treatments
         </Link>
       </div>
     </section>

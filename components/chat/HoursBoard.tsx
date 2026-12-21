@@ -42,7 +42,7 @@ export default function HoursBoard() {
                 <li key={d.day} data-flap className={`grid grid-cols-[1fr_auto] items-center gap-4 rounded-[4px] px-4 py-3 sm:px-5 ${today ? "bg-accent text-header-background" : "bg-white/8"}`}>
                   <span className="wide text-[clamp(1rem,2vw,1.35rem)] font-extrabold uppercase">
                     {d.day}
-                    {today && <span className="ml-3 text-[0.75em]">{open?.open ? "· OPEN" : "· CLOSED"}</span>}
+                    {today && <span className="ml-3 text-[0.75em]">· TODAY</span>}
                   </span>
                   <span className="wide tnum text-[clamp(1rem,2vw,1.35rem)] font-extrabold">{d.closed ? "CLOSED" : `${d.open}–${d.close}`}</span>
                 </li>

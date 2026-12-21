@@ -31,9 +31,9 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const LINES = ["Book on", "WhatsApp."];
-const TEXT = "Ngaka ya meno at Golden Heights, 64 Bok Street. Monday to Saturday, cash and medical aids.";
-const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "A patient talking with her dentist" };
+const LINES = ["Ask on", "WhatsApp."];
+const TEXT = "Ngaka ya meno at Golden Heights, 64 Bok Street. Send a message to request an appointment.";
+const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "A patient talking with a dentist" };
 
 /* ==================================================================
    2. SECTION

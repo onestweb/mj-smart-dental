@@ -24,7 +24,7 @@ type Props = { title?: string; text?: string; photo?: { src: string; alt: string
 const WORD = "SMART";
 const STRETCH = [1.9, 1.35, 2.4, 1.15, 1.7];
 
-export default function BookingBand({ title = "Book your time today", text = "Monday to Saturday at Golden Heights. Call or WhatsApp the same number." }: Props) {
+export default function BookingBand({ title = "Request your time", text = "Call or WhatsApp the same number. Reception confirms the time with you." }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
