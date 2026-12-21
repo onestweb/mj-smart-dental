@@ -1,27 +1,28 @@
 "use client";
 
 /* ==================================================================
-   WHAT WE FIX (fix page)
+   TREATMENTS BY CONCERN (Treatments page)
    ------------------------------------------------------------------
    <FixIndex />  id="index"; each row keeps its treatment's id so links
-   like /fix#fillings land on it.
+   like /treatments#fillings land on it.
 
    The treatments as a sign-painter's list: each one a full-width row
-   in wide capitals, one word per problem ("FILL", "PULL", "CLEAN").
+   in wide capitals, one word per problem ("FILL", "CROWN", "CLEAN").
    On desktop a photo follows the pointer over the list and changes
-   with the row; on any screen a row opens to show what happens, how
-   long it takes, and a WhatsApp button that already asks about that
-   treatment. A filter strip at the top narrows the list to what
-   brought you in.
+   with the row; on any screen a row opens to show what it is, why it
+   may be recommended and what to ask, with a WhatsApp button that
+   already asks about that treatment. A filter strip at the top narrows the list to a
+   concern; /treatments#toothache arrives with that filter on.
 
    TO CONFIRM: which treatments the practice offers (lib/content.ts).
    ================================================================== */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { whatsappHref } from "@/components/ui/site";
-import { TREATMENTS } from "@/lib/content";
+import TreatmentFacts from "@/components/ui/treatment/TreatmentFacts";
+import { EXAM_NOTE, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
@@ -34,30 +35,26 @@ const WORD: Record<string, string> = {
   fillings: "FILL",
   crowns: "CROWN",
   whitening: "WHITEN",
-  extractions: "PULL",
-  "root-canal": "SAVE",
+  extractions: "REMOVE",
+  "root-canal": "ROOT",
   dentures: "REPLACE",
   children: "KIDS",
 };
-const NEED: Record<string, string> = {
-  "check-up": "routine",
-  assessment: "routine",
-  cleaning: "routine",
-  gums: "pain",
-  fillings: "broken",
-  crowns: "broken",
-  whitening: "looks",
-  extractions: "pain",
-  "root-canal": "pain",
-  dentures: "broken",
-  children: "routine",
+// What each concern may lead to. Shown as things to read about, never as a diagnosis.
+const NEED: Record<string, string[]> = {
+  toothache: ["assessment", "root-canal", "fillings", "extractions"],
+  sensitive: ["check-up", "gums", "cleaning", "fillings"],
+  damaged: ["assessment", "fillings", "crowns", "root-canal", "extractions"],
+  missing: ["assessment", "dentures", "crowns"],
+  smile: ["check-up", "whitening", "cleaning", "crowns"],
 };
 const FILTERS = [
   { id: "all", label: "Everything" },
-  { id: "pain", label: "It hurts" },
-  { id: "broken", label: "Broken or missing" },
-  { id: "routine", label: "Just a check" },
-  { id: "looks", label: "How it looks" },
+  { id: "toothache", label: "Toothache" },
+  { id: "sensitive", label: "Sensitive teeth or gums" },
+  { id: "damaged", label: "Damaged tooth" },
+  { id: "missing", label: "Missing teeth" },
+  { id: "smile", label: "How my smile looks" },
 ];
 const PHOTOS = ["/photos/coat-sit.jpg", "/photos/smile-chair.jpg", "/photos/mask-on.jpg", "/photos/expander.jpg", "/photos/green-chair.jpg", "/photos/coat-chair.jpg", "/photos/expander-up.jpg", "/photos/coat-arms.jpg"];
 
@@ -70,7 +67,17 @@ export default function FixIndex() {
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState(0);
-  const list = TREATMENTS.filter((t) => filter === "all" || NEED[t.id] === filter);
+  const list = TREATMENTS.filter((t) => filter === "all" || NEED[filter]?.includes(t.id));
+
+  // Arriving from a concern on the Home page, or with #fillings
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const f = requestAnimationFrame(() => {
+      if (NEED[id]) setFilter(id);
+      else if (TREATMENTS.some((t) => t.id === id)) setOpen(id);
+    });
+    return () => cancelAnimationFrame(f);
+  }, []);
 
   useGsap(ref, (root) => {
     gsap.from(root.querySelectorAll("[data-row]"), { xPercent: -4, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: root, start: "top 75%", once: true } });
@@ -98,10 +105,13 @@ export default function FixIndex() {
 
   return (
     <section ref={ref} id="index" aria-labelledby="index-h" className="py-section">
+      {Object.keys(NEED).map((id) => (
+        <span key={id} id={id} className="block scroll-mt-28" />
+      ))}
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="index-h" className="wide text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold uppercase">
-            What brought you in?
+            What would you like help with?
           </h2>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter treatments">
             {FILTERS.map((f) => (
@@ -112,7 +122,9 @@ export default function FixIndex() {
           </div>
         </div>
 
-        <div data-list className="relative mt-10">
+        <p className="mt-6 max-w-2xl text-[17px] font-bold">{EXAM_NOTE}</p>
+
+        <div data-list className="relative mt-8">
           <div ref={pic} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[220px] w-[320px] overflow-hidden invisible rounded-media opacity-0 lg:block">
             {PHOTOS.map((p, n) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -138,9 +150,11 @@ export default function FixIndex() {
                   <div className={`grid transition-[grid-template-rows] duration-500 ease-site ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <div className="overflow-hidden">
                       <div className="grid gap-6 px-3 pb-10 pt-6 sm:px-5 md:grid-cols-[1.4fr_0.6fr] md:items-end">
-                        <p className="max-w-2xl text-[19px]">{t.long}</p>
-                        <div className="grid gap-4">
-                          <p className="text-[16px] font-bold">Takes about {t.time.toLowerCase()}</p>
+                        <div>
+                          <p className="max-w-2xl text-[19px]">{t.long}</p>
+                          <TreatmentFacts t={t} className="mt-6" />
+                        </div>
+                        <div>
                           <Button href={whatsappHref(`Hi MJ Smart Dental, I'd like to ask about ${t.name.toLowerCase()}.`)} external>
                             Ask about this
                           </Button>

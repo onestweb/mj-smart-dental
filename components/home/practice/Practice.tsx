@@ -31,9 +31,9 @@ const BAND_B = "Golden Heights · 64 Bok Street · Welkom · ";
 const TITLE = "Right in town";
 const PARAS = [
   "MJ Smart Dental is a general practice in Golden Heights on Bok Street, right in Welkom's centre. Look for the SMART DENTAL sign.",
-  "We see patients from Monday to Saturday for check-ups, fillings, extractions and more. Call or WhatsApp to book, and pay cash or with your medical aid.",
+  "Call or send a WhatsApp message and say what you would like help with. Reception replies with the times that are open.",
 ];
-const PHOTO = { src: "/photos/clip-1.jpg", alt: "A patient talking calmly with the dentist before treatment", pos: "60% 40%" };
+const PHOTO = { src: "/photos/clip-1.jpg", alt: "A patient talking calmly with a dentist before treatment", pos: "60% 40%" };
 
 /* ==================================================================
    2. SECTION
@@ -74,7 +74,7 @@ export default function Practice() {
             </p>
           ))}
           <div data-up className="mt-8">
-            <Button href="/fix">Treatments</Button>
+            <Button href="/treatments">Treatments</Button>
           </div>
         </div>
       </div>

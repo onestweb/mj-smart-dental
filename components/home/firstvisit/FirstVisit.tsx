@@ -30,14 +30,14 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Just one message";
-const TEXT = "Send us a WhatsApp, tell us what's wrong, and we'll give you a time. Here's how a first booking usually goes.";
+const TITLE = "Start with one message";
+const TEXT = "Say what you would like help with, and reception replies with the times that are open. It could go like this.";
 const CHAT = [
   { from: "you", text: "Hi, I have a sore tooth on the left. Can I come in on Saturday?" },
-  { from: "us", text: "Sorry about the tooth! Saturday at 10:00 is open. Can we book you in?" },
-  { from: "you", text: "Yes please. Do you take medical aid?" },
-  { from: "us", text: "We do, and cash too. Send us your medical aid name and number and we'll check it before you come." },
-  { from: "us", text: "Bring your ID and medical aid card. We're in Golden Heights, 64 Bok Street. See you Saturday!" },
+  { from: "us", text: "Sorry to hear that. Let us check the diary for Saturday. May we have your name and number?" },
+  { from: "you", text: "Thabo, on this number. Can I ask about medical aid too?" },
+  { from: "us", text: "Of course. Send the name of your scheme and plan, and we will tell you what applies." },
+  { from: "us", text: "Your appointment is set once we confirm the time here. We're in Golden Heights, 64 Bok Street." },
 ];
 
 /* ==================================================================
@@ -68,14 +68,14 @@ export default function FirstVisit() {
             {SITE.phone.display}
           </a>
           <div data-up className="mt-8">
-            <Button href={whatsappHref("Hi Smart Dental, I'd like to book my first visit.")} external variant="sage" size="lg">
+            <Button href={whatsappHref("Hi Smart Dental, I'd like to request my first visit.")} external variant="sage" size="lg">
               WhatsApp us
             </Button>
           </div>
         </div>
 
         <div>
-          <p className="mb-5 text-[14px] font-semibold text-muted">An example of a first booking</p>
+          <p className="mb-5 text-[14px] font-semibold text-muted">An example, not a real conversation</p>
           <ol className="grid gap-3">
             {CHAT.map((m, i) => (
               <li key={i} data-msg={m.from} className={`max-w-[85%] px-5 py-4 text-[17px] leading-[1.5] ${m.from === "you" ? "ml-auto rounded-[22px_22px_6px_22px] bg-white" : "rounded-[22px_22px_22px_6px] bg-brand text-white"}`}>

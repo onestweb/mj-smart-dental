@@ -25,7 +25,7 @@ import { nextOpenDays } from "@/lib/hours";
    1. CONTENT
    ================================================================== */
 type Step = { key: string; ask: string; chips?: string[]; input?: { type: string; mode?: "tel" | "text"; placeholder: string; check: (v: string) => string | null } };
-const REASONS = ["Check-up", "Toothache", "Broken tooth", "Pull a tooth", "Clean", "Something else"];
+const REASONS = ["Check-up", "Not sure, assessment please", "Toothache", "Broken tooth", "Missing teeth", "Something else"];
 
 /* ==================================================================
    2. SECTION
@@ -73,7 +73,7 @@ export default function ChatDesk() {
     if (bad) return setErr(bad);
     answer(draft.trim());
   };
-  const msg = `Hi MJ Smart Dental, I'd like to book.\nFor: ${answers.reason}\nDay: ${answers.day}\nName: ${answers.name}\nNumber: ${answers.phone}`;
+  const msg = `Hi MJ Smart Dental, I'd like to request an appointment.\nFor: ${answers.reason}\nDay: ${answers.day}\nName: ${answers.name}\nNumber: ${answers.phone}`;
 
   return (
     <section id="contact" aria-labelledby="chat-h" className="py-section">
@@ -81,7 +81,7 @@ export default function ChatDesk() {
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <h2 id="chat-h" className="wide text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.95]">
-            Booked in four taps
+            Request a visit in four taps
           </h2>
           <p className="mt-5 max-w-md text-[18px]">Answer here and WhatsApp opens with everything typed out. Reception confirms your time in the same chat.</p>
           <a href={`tel:${SITE.phone.tel}`} className="wide mt-10 block py-2 text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-brand">
