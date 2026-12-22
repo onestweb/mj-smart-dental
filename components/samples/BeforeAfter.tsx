@@ -7,11 +7,14 @@
 
    A big shop window with the treatment painted above it in sign
    lettering and arrows to change it. Drag across the window to
-   compare. Drawn illustrations, not patients (lib/samples.ts).
+   compare. Real cases from
+   published dental articles, not patients of this practice
+   (lib/samples.ts).
    ================================================================== */
 
 import { useState } from "react";
 import Compare from "@/components/ui/compare/Compare";
+import Credit from "@/components/ui/compare/Credit";
 import { CASES } from "@/lib/samples";
 
 export default function BeforeAfter({ start = 0 }: { start?: number }) {
@@ -38,10 +41,10 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
             ))}
           </div>
         </div>
-        <Compare key={CASES[on].id} item={CASES[on]} reveal="wipe" className="mt-8 aspect-[4/3] rounded-media sm:aspect-[2/1]" sizes="100vw" />
+        <Compare key={CASES[on].id} item={CASES[on]} className="mt-8 aspect-[4/3] rounded-media sm:aspect-[2/1]" sizes="100vw" />
         <div className="mt-6 flex flex-wrap justify-between gap-x-10 gap-y-2">
           <p className="max-w-xl text-[18px] leading-[1.55]">{CASES[on].text}</p>
-          <p className="text-[14px] opacity-85">Sample illustration, not a patient.</p>
+          <Credit item={CASES[on]} className="opacity-85" />
         </div>
       </div>
     </section>
